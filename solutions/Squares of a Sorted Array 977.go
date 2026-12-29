@@ -13,24 +13,18 @@ package solutions
 // Input: nums = [-7,-3,2,3,11]
 // Output: [4,9,9,49,121]
 
-func module(num int) int {
-	if num < 0 {
-		return -num
-	}
-	return num
-}
-
 func SortedSquares(nums []int) []int {
 	head := len(nums) - 1
 	tail := 0
 	result := make([]int, len(nums))
 	for i := len(nums) - 1; tail <= head; i-- {
-		nHead, nTail := nums[head], nums[tail]
-		if module(nHead) > module(nTail) {
-			result[i] = nHead * nHead
+		nHead := nums[head] * nums[head]
+		nTail := nums[tail] * nums[tail]
+		if nHead > nTail {
+			result[i] = nHead
 			head--
 		} else {
-			result[i] = nTail * nTail
+			result[i] = nTail
 			tail++
 		}
 	}
