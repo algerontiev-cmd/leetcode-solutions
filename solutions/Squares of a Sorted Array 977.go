@@ -2,8 +2,6 @@ package solutions
 
 // Given an integer array nums sorted in non-decreasing order, return an array of the squares of each number sorted in non-decreasing order.
 
- 
-
 // Example 1:
 
 // Input: nums = [-4,-1,0,3,10]
@@ -17,7 +15,7 @@ package solutions
 
 func module(num int) int {
 	if num < 0 {
-		return num * -1
+		return -num
 	}
 	return num
 }
@@ -27,11 +25,12 @@ func SortedSquares(nums []int) []int {
 	tail := 0
 	result := make([]int, len(nums))
 	for i := len(nums) - 1; tail <= head; i-- {
-		if module(nums[head]) > module(nums[tail]) {
-			result[i] = nums[head] * nums[head]
+		nHead, nTail := nums[head], nums[tail]
+		if module(nHead) > module(nTail) {
+			result[i] = nHead * nHead
 			head--
 		} else {
-			result[i] = nums[tail] * nums[tail]
+			result[i] = nTail * nTail
 			tail++
 		}
 	}
