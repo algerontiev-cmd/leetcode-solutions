@@ -18,13 +18,13 @@ func SortedSquares(nums []int) []int {
 	left := 0
 	result := make([]int, len(nums))
 	for i := len(nums) - 1; left <= right; i-- {
-		numRight := nums[right] * nums[right]
-		numLeft := nums[left] * nums[left]
-		if numRight > numLeft {
-			result[i] = numRight
+		sqrRight := nums[right] * nums[right]
+		sqrLeft := nums[left] * nums[left]
+		if sqrRight > sqrLeft {
+			result[i] = sqrRight
 			right--
 		} else {
-			result[i] = numLeft
+			result[i] = sqrLeft
 			left++
 		}
 	}
