@@ -14,18 +14,18 @@ package solutions
 // Output: [4,9,9,49,121]
 
 func SortedSquares(nums []int) []int {
-	head := len(nums) - 1
-	tail := 0
+	right := len(nums) - 1
+	left := 0
 	result := make([]int, len(nums))
-	for i := len(nums) - 1; tail <= head; i-- {
-		nHead := nums[head] * nums[head]
-		nTail := nums[tail] * nums[tail]
-		if nHead > nTail {
-			result[i] = nHead
-			head--
+	for i := len(nums) - 1; left <= right; i-- {
+		numRight := nums[right] * nums[right]
+		numLeft := nums[left] * nums[left]
+		if numRight > numLeft {
+			result[i] = numRight
+			right--
 		} else {
-			result[i] = nTail
-			tail++
+			result[i] = numLeft
+			left++
 		}
 	}
 	return result
