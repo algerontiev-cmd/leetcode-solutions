@@ -1,6 +1,9 @@
 package solutions
 
-import "strconv"
+import (
+	"fmt"
+	"strconv"
+)
 
 // You are given a sorted unique integer array nums.
 
@@ -40,7 +43,7 @@ func SummaryRanges(nums []int) []string {
 			if nums[start] == nums[i-1] {
 				result = append(result, strconv.Itoa(nums[start]))
 			} else {
-				result = append(result, strconv.Itoa(nums[start])+"->"+strconv.Itoa(nums[i-1]))
+				result = append(result, fmt.Sprintf("%d -> %d", nums[start], nums[i-1]))
 			}
 			if i < len(nums) {
 				start = i
