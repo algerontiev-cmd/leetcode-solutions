@@ -10,4 +10,6 @@ func main() {
 	fmt.Println(solutions.ReverseWords("Let's take LeetCode contest"))
 	fmt.Println(solutions.JewelsAndStones("aA", "aAAbbbb"))
 	fmt.Println(solutions.SortedSquares([]int{-4, -1, 0, 3, 10}))
+	fmt.Println(solutions.MoveZeroes([]int{0, 1, 0, 3, 12}))
+
 }
